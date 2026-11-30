@@ -1,6 +1,6 @@
 // ============================================================
 // L01 — Dart พื้นฐาน (ITE-439 สัปดาห์ที่ 1)
-// ชื่อ-สกุล: ______________________  รหัสนักศึกษา: ____________
+// ชื่อ-สกุล: ซัมซู แซลีมา  รหัสนักศึกษา: 2413111192
 // ============================================================
 //
 // วิธีทำ
@@ -44,8 +44,8 @@ void main() {
 // ใบ้: ตัวเลขทศนิยมใช้ double, ตัดทศนิยมใช้ .toStringAsFixed(2)
 // ------------------------------------------------------------
 String bmi(double weight, double height) {
-  // TODO: เขียนโค้ดตรงนี้
-  return '';
+  final BMI = (weight / (height *height)).toStringAsFixed(2);
+  return '$BMI';
 }
 
 // ------------------------------------------------------------
@@ -59,18 +59,18 @@ String bmi(double weight, double height) {
 //      เช่น list.reduce((a, b) => a > b ? a : b)
 // ------------------------------------------------------------
 String average(List<int> numbers) {
-  // TODO
-  return '';
+  final avg = numbers.reduce((a,b)=> a + b);
+  return (avg / numbers.length).toStringAsFixed(2);
 }
 
 int highest(List<int> numbers) {
-  // TODO
-  return 0;
+  final highest = numbers.reduce((a,b)=> a > b ? a:b);
+  return highest;
 }
 
 int lowest(List<int> numbers) {
-  // TODO
-  return 0;
+  final lowest = numbers.reduce((a,b)=> b > a ? a:b);
+  return lowest;
 }
 
 // ------------------------------------------------------------
@@ -91,8 +91,7 @@ const List<Map<String, dynamic>> students = [
 ];
 
 List<String> topStudentNames(List<Map<String, dynamic>> list) {
-  // TODO
-  return [];
+  return list.where((sc)=> (sc['score'] as int) >= 80).map((sc)=> sc['name'] as String).toList();
 }
 
 // ------------------------------------------------------------
@@ -108,8 +107,8 @@ List<String> topStudentNames(List<Map<String, dynamic>> list) {
 //   ถ้าเขียน nickname!.length แล้ว nickname เป็น null จริงๆ จะเกิดอะไรขึ้น
 // ------------------------------------------------------------
 int nicknameLength(String? nickname) {
-  // TODO
-  return 0;
+  final nick =nickname?.length ?? 0; 
+  return nick;
 }
 
 // ------------------------------------------------------------
@@ -130,6 +129,10 @@ const List<Map<String, dynamic>> products = [
 ];
 
 List<String> topThreeExpensive(List<Map<String, dynamic>> list) {
-  // TODO
-  return [];
+  final sort = [...list];
+  sort.sort((a,b) => (b['price'] as int)
+  .compareTo(a['price'] as int));
+  return sort.take(3)
+  .map((p)=> p['name'] as String)
+  .toList();
 }
